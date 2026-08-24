@@ -1,0 +1,27 @@
+# ====== 敏感配置（绝不提交真实密钥）======
+/config/config.php
+
+# ====== 缓存目录 ======
+/cache/*
+!/cache/.gitkeep
+!/cache/tmdb/.gitkeep
+
+# ====== 上传文件（用户头像等）======
+/uploads/*
+!/uploads/.gitkeep
+!/uploads/avatars/.gitkeep
+
+# ====== 安装脚本（部署后应立即删除）======
+/install.php
+
+# ====== IDE & 系统文件 ======
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ====== 日志 ======
+*.log
+error_log

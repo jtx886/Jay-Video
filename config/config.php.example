@@ -1,0 +1,67 @@
+<?php
+// Jay影视 - 主配置文件（示例）
+// 部署时将此文件复制为 config.php 并填入真实配置
+
+// ====== 数据库配置 (MySQL) ======
+define('DB_HOST', 'localhost');      // InfinityFree主机填 sqlxxx.epizy.com
+define('DB_PORT', '3306');           // 默认3306
+define('DB_NAME', '你的数据库名');     // 如 epiz_xxxxx_jay_video
+define('DB_USER', '你的数据库用户名');  // 如 epiz_xxxxx
+define('DB_PASS', '你的数据库密码');    // InfinityFree控制面板里查看
+define('DB_CHARSET', 'utf8mb4');
+define('DB_SOCKET', '');             // 一般留空即可
+
+// ====== SMTP邮箱配置 - 用于发送验证码、封禁通知、公告邮件 ======
+// 杰同学使用的是163邮箱，替换成你自己的
+define('SMTP_HOST', 'smtp.163.com');
+define('SMTP_PORT', 465);
+define('SMTP_USER', '你的邮箱@163.com');
+define('SMTP_PASS', 'SMTP授权码（非登录密码）');
+define('SMTP_FROM', '你的邮箱@163.com');
+define('SMTP_FROM_NAME', 'Jay影视');
+
+// ====== TMDB API 配置（https://www.themoviedb.org/settings/api 免费申请）======
+define('TMDB_API_KEY', '你的TMDB API Key v3');   // 32位字母数字
+define('TMDB_BEARER_TOKEN', '你的TMDB API读访问令牌 v4'); // 很长的JWT Token
+define('TMDB_LANG', 'zh-CN');
+define('TMDB_REGION', 'CN');
+define('TMDB_BASE_URL', 'https://api.themoviedb.org/3');
+define('TMDB_IMAGE_BASE', 'https://image.tmdb.org/t/p');
+
+// ====== 视频解析播放器（不要修改）======
+define('PLAYER_URL', 'https://svip.ffzyplay.com/?url=');
+
+// ====== 播放源API（不要修改）======
+define('SOURCE_API', 'https://api.yyzy-tv.vip/inc/apijson.php');
+
+// ====== 网站基础信息 ======
+define('SITE_NAME', 'Jay影视');
+define('SITE_URL', 'https://你的域名/');   // 如 https://jayvideo.epizy.com/
+
+// ====== 默认主题颜色（后台也可自定义）======
+define('DEFAULT_PRIMARY_COLOR', '#01B4E4');   // TMDB天空蓝
+define('DEFAULT_SECONDARY_COLOR', '#032541'); // TMDB深蓝
+
+// ====== Session（不要修改）======
+define('SESSION_NAME', 'jay_video_session');
+
+// ====== 上传目录（不要修改）======
+define('UPLOAD_DIR', dirname(__DIR__) . '/uploads');
+define('AVATAR_DIR', UPLOAD_DIR . '/avatars');
+
+// ====== 时区 ======
+date_default_timezone_set('Asia/Shanghai');
+
+// ====== 部署环境请关掉错误显示 ======
+// error_reporting(0);
+// ini_set('display_errors', 0);
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+// ====== 自动创建目录（不要修改）======
+if (!file_exists(UPLOAD_DIR)) {
+    @mkdir(UPLOAD_DIR, 0755, true);
+}
+if (!file_exists(AVATAR_DIR)) {
+    @mkdir(AVATAR_DIR, 0755, true);
+}
